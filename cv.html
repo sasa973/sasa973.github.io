@@ -1,0 +1,517 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mostafa Khaled | CV</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;600&family=Syne:wght@500;700;800&family=Cairo:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #0a0a0a;
+      --accent: #e63946;
+      --surface: rgba(255,255,255,.03);
+      --border: rgba(230, 57, 70, 0.2);
+      --border-dim: rgba(255,255,255,.08);
+      --white: #ffffff;
+      --white-dim: rgba(255,255,255,.7);
+      --font-eng-head: 'Syne', sans-serif;
+      --font-eng-mono: 'JetBrains Mono', monospace;
+      --font-ar: 'Cairo', 'Space Grotesk', sans-serif;
+      --radius: 8px;
+      --nav-h: 72px;
+      --trans: 0.3s ease;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { background-color: var(--bg); color: var(--white); font-family: var(--font-ar); line-height: 1.6; }
+    .eng-text { font-family: var(--font-eng-mono); direction: ltr; display: inline-block; }
+
+    /* Custom Cursor & Effects */
+    .grain { position: fixed; top: 0; left: 0; width: 100vw; height: 100vh; pointer-events: none; z-index: 9998; opacity: 0.02; mix-blend-mode: overlay; background: url('data:image/svg+xml;utf8,%3Csvg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg"%3E%3Cfilter id="noiseFilter"%3E%3CfeTurbulence type="fractalNoise" baseFrequency="0.65" numOctaves="3" stitchTiles="stitch"/%3E%3C/filter%3E%3Crect width="100%25" height="100%25" filter="url(%23noiseFilter)"/%3E%3C/svg%3E'); }
+    @media (pointer: fine) {
+      body { cursor: none; }
+      .cursor-dot, .cursor-ring { position: fixed; top: 0; left: 0; transform: translate(-50%, -50%); border-radius: 50%; z-index: 9999; pointer-events: none; }
+      .cursor-dot { width: 8px; height: 8px; background: var(--accent); }
+      .cursor-ring { width: 40px; height: 40px; border: 1.5px solid var(--accent); transition: width 0.2s, height 0.2s; }
+      a:hover ~ .cursor-ring, button:hover ~ .cursor-ring { width: 60px; height: 60px; background: rgba(230, 57, 70, 0.1); }
+    }
+
+    /* Nav & Top Bar */
+    nav { position: fixed; top: 0; left: 0; width: 100%; height: var(--nav-h); display: flex; justify-content: space-between; align-items: center; padding: 0 5%; z-index: 100; background: rgba(10, 10, 10, 0.8); backdrop-filter: blur(12px); border-bottom: 1px solid var(--border-dim); direction: ltr; }
+    .logo { font-family: var(--font-eng-head); font-size: 1.5rem; font-weight: 800; color: var(--white); text-decoration: none; }
+    .logo span { color: var(--accent); }
+    .nav-links { display: flex; gap: 2rem; list-style: none; }
+    .nav-links a { color: var(--white-dim); text-decoration: none; font-size: 0.95rem; font-family: var(--font-eng-mono); transition: var(--trans); }
+    .nav-links a:hover { color: var(--accent); }
+    .hamburger { display: none; flex-direction: column; gap: 5px; cursor: pointer; border: none; background: transparent; z-index: 101; }
+    .hamburger span { width: 25px; height: 2px; background: var(--white); transition: var(--trans); }
+
+    .top-bar { margin-top: calc(var(--nav-h) + 20px); padding: 0 5%; max-width: 1300px; margin-left: auto; margin-right: auto; display: flex; justify-content: space-between; align-items: center; direction: ltr; margin-bottom: 20px; }
+    .btn { display: inline-flex; align-items: center; justify-content: center; padding: 0.6rem 1.2rem; font-family: var(--font-eng-mono); font-size: 0.85rem; text-decoration: none; border-radius: var(--radius); transition: var(--trans); cursor: pointer; border: 1px solid transparent; }
+    .btn-primary { background: var(--accent); color: var(--white); font-weight: 600; }
+    .btn-primary:hover { background: transparent; border-color: var(--accent); color: var(--accent); }
+    .btn-outline { background: transparent; border-color: var(--border-dim); color: var(--white); }
+    .btn-outline:hover { border-color: var(--accent); color: var(--accent); }
+
+    /* CV Grid Layout */
+    .cv-wrapper { max-width: 1300px; margin: 0 auto 3rem; display: flex; background: #0f0f0f; border: 1px solid var(--border-dim); border-radius: var(--radius); box-shadow: 0 25px 50px rgba(0,0,0,0.5); overflow: hidden; }
+    
+    /* Left Sidebar (Physical Left, regardless of RTL) */
+    .sidebar { width: 35%; background: rgba(0,0,0,0.4); border-right: 1px solid var(--border-dim); padding: 3rem 2rem; }
+    .sidebar-name { font-size: 3rem; font-weight: 700; color: var(--white); line-height: 1.1; margin-bottom: 0.5rem; }
+    .sidebar-role { font-family: var(--font-eng-mono); color: var(--accent); font-size: 1.1rem; margin-bottom: 1.5rem; direction: ltr; text-align: left; display: block; }
+    .sidebar-bio { font-size: 0.95rem; color: var(--white-dim); margin-bottom: 1.5rem; }
+    .sidebar-phone { font-family: var(--font-eng-mono); color: var(--white); font-size: 1.1rem; border: 1px solid var(--border-dim); padding: 0.8rem; border-radius: var(--radius); text-align: center; direction: ltr; margin-bottom: 3rem; background: var(--surface); }
+    
+    .section-title { font-size: 1.3rem; color: var(--white); border-bottom: 2px solid var(--accent); display: inline-block; padding-bottom: 0.3rem; margin-bottom: 1.5rem; font-weight: 600; }
+
+    /* Progress Bars */
+    .skill-item { margin-bottom: 1rem; direction: ltr; }
+    .skill-info { display: flex; justify-content: space-between; font-family: var(--font-eng-mono); font-size: 0.8rem; color: var(--white-dim); margin-bottom: 0.4rem; }
+    .progress-track { width: 100%; height: 5px; background: var(--border-dim); border-radius: 3px; overflow: hidden; }
+    .progress-fill { height: 100%; background: var(--accent); border-radius: 3px; }
+
+    /* Bullets & Checkmarks */
+    .tool-list { list-style: none; direction: ltr; text-align: left; font-family: var(--font-eng-mono); font-size: 0.85rem; color: var(--white-dim); }
+    .tool-list li { margin-bottom: 0.5rem; position: relative; padding-left: 1.2rem; }
+    .tool-list li::before { content: '■'; position: absolute; left: 0; color: var(--accent); font-size: 0.6rem; top: 0.2rem; }
+    
+    .check-list { list-style: none; font-size: 0.9rem; color: var(--white-dim); }
+    .check-list li { margin-bottom: 0.6rem; position: relative; padding-right: 1.5rem; }
+    .check-list li::before { content: '✓'; position: absolute; right: 0; color: var(--accent); font-weight: bold; }
+
+    /* Right Main Content */
+    .main-content { width: 65%; padding: 3rem; position: relative; }
+    .watermark { position: absolute; top: 30px; left: 30px; font-family: var(--font-eng-mono); font-size: 5rem; font-weight: 800; color: rgba(255,255,255,0.03); pointer-events: none; direction: ltr; }
+    
+    .main-header { display: flex; align-items: center; gap: 1rem; margin-bottom: 1.5rem; }
+    .folder-icon { width: 28px; height: 28px; fill: none; stroke: var(--accent); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+    .main-title { font-size: 1.8rem; font-weight: 700; }
+    
+    .exp-block { margin-bottom: 3rem; }
+    .exp-role { font-family: var(--font-eng-mono); color: var(--accent); font-size: 1.2rem; font-weight: bold; direction: ltr; display: inline-block; }
+    .exp-date { color: var(--white-dim); font-size: 0.9rem; margin-right: 1rem; }
+    .exp-list { margin-top: 1rem; padding-right: 1.5rem; color: var(--white-dim); font-size: 0.95rem; }
+    .exp-list li { margin-bottom: 0.5rem; }
+
+    /* Projects Grid */
+    .proj-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1.5rem; margin-bottom: 3rem; }
+    .proj-card { background: var(--surface); border: 1px solid var(--border-dim); padding: 1.5rem; border-radius: var(--radius); }
+    .proj-title { color: var(--accent); font-size: 1.1rem; font-weight: bold; margin-bottom: 0.8rem; }
+    .proj-bullets { padding-right: 1.2rem; font-size: 0.85rem; color: var(--white-dim); }
+    .proj-bullets li { margin-bottom: 0.3rem; }
+
+    /* Strengths Grid */
+    .strength-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; margin-bottom: 3rem; }
+    .strength-box { background: var(--surface); border: 1px solid var(--border-dim); padding: 1.2rem; border-radius: var(--radius); text-align: center; }
+    .strength-icon { font-size: 1.5rem; margin-bottom: 0.5rem; }
+    .strength-text { font-size: 0.9rem; font-weight: 600; color: var(--white); }
+
+    /* Quote */
+    .quote-box { margin-top: 2rem; text-align: center; position: relative; padding: 2rem 0; border-top: 1px dashed var(--border-dim); }
+    .quote-mark { font-family: Georgia, serif; font-size: 4rem; color: var(--accent); position: absolute; opacity: 0.3; line-height: 1; top: 10px; left: 50%; transform: translateX(-50%); }
+    .quote-text { font-size: 1.3rem; font-weight: bold; position: relative; z-index: 2; color: var(--white); }
+
+    /* Footer */
+    footer { border-top: 1px solid var(--border-dim); padding: 2rem 5%; display: flex; justify-content: space-between; align-items: center; background: #0a0a0a; direction: ltr; }
+    .footer-copy { font-family: var(--font-eng-mono); font-size: 0.85rem; color: var(--white-dim); }
+
+    /* Responsive */
+    @media (max-width: 1000px) {
+      .cv-wrapper { flex-direction: column; }
+      .sidebar, .main-content { width: 100%; border-right: none; }
+      .sidebar { border-bottom: 1px solid var(--border-dim); }
+      .proj-grid { grid-template-columns: 1fr; }
+      .strength-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 768px) {
+      .hamburger { display: flex; }
+      .nav-links { position: fixed; top: 0; left: -100%; width: 70%; height: 100vh; background: #0f0f0f; flex-direction: column; justify-content: center; align-items: center; transition: var(--trans); border-right: 1px solid var(--border-dim); }
+      .nav-links.active { left: 0; }
+    }
+
+    /* Print/PDF Optimization */
+    @media print {
+      body { background: #0a0a0a !important; color: white !important; }
+      nav, footer, .top-bar, .grain, .cursor-dot, .cursor-ring { display: none !important; }
+      .cv-wrapper { margin: 0; box-shadow: none; border: none; max-width: 100%; background: #0a0a0a !important; }
+      .sidebar { background: #111 !important; border-right: 1px solid #333 !important; }
+      .progress-track { background: #333 !important; }
+      
+      /* Force Colors to Print */
+      * { -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
+      
+      .proj-card, .strength-box { border-color: #333 !important; background: #111 !important; }
+      .main-content { padding: 2rem; }
+      .proj-grid { page-break-inside: avoid; }
+      .proj-card { page-break-inside: avoid; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="cursor-dot"></div>
+  <div class="cursor-ring"></div>
+  <div class="grain"></div>
+
+  <!-- Navigation -->
+  <nav id="navbar">
+    <a href="index.html" class="logo">MK<span>.</span></a>
+    <ul class="nav-links">
+      <li><a href="index.html#home">Home</a></li>
+      <li><a href="index.html#skills">Skills</a></li>
+      <li><a href="index.html#projects">Projects</a></li>
+      <li><a href="cv.html" style="color:var(--accent);">CV</a></li>
+    </ul>
+    <button class="hamburger" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
+  </nav>
+
+  <!-- Top Action Bar -->
+  <div class="top-bar">
+    <a href="index.html" class="btn btn-outline">← Back to Portfolio</a>
+    <button onclick="window.print()" class="btn btn-primary">⬇ Download CV</button>
+  </div>
+
+  <!-- CV Document -->
+  <main class="cv-wrapper">
+    
+    <!-- Left Sidebar -->
+    <aside class="sidebar">
+      <h1 class="sidebar-name">مصطفى خالد</h1>
+      <span class="sidebar-role">Front-End Developer</span>
+      
+      <p class="sidebar-bio">
+        مطور واجهات أمامية بخبرة 4 سنوات في تصميم وتطوير مواقع وتطبيقات ويب احترافية. أركز على كتابة كود نظيف، قابل للصيانة، وتجربة مستخدم ممتازة مع الاهتمام بأداء الموقع وسرعته.
+      </p>
+
+      <div class="sidebar-phone">
+        📞 +20 10 95984957
+      </div>
+
+      <div style="margin-bottom: 3rem;">
+        <h3 class="section-title">نبذة عني</h3>
+        <p class="sidebar-bio" style="margin-bottom:0;">
+          أهتم بتحويل الأفكار والتصاميم المعقدة إلى واجهات مستخدم سلسة ومتجاوبة. أواكب باستمرار أحدث التقنيات لضمان تقديم حلول برمجية مبتكرة وعالية الجودة تتناسب مع متطلبات سوق العمل.
+        </p>
+      </div>
+
+      <div style="margin-bottom: 3rem;">
+        <h3 class="section-title">المهارات الاحترافية</h3>
+        
+        <div class="skill-item">
+          <div class="skill-info"><span>HTML</span><span>95%</span></div>
+          <div class="progress-track"><div class="progress-fill" style="width: 95%;"></div></div>
+        </div>
+        <div class="skill-item">
+          <div class="skill-info"><span>CSS</span><span>90%</span></div>
+          <div class="progress-track"><div class="progress-fill" style="width: 90%;"></div></div>
+        </div>
+        <div class="skill-item">
+          <div class="skill-info"><span>JavaScript (ES6+)</span><span>85%</span></div>
+          <div class="progress-track"><div class="progress-fill" style="width: 85%;"></div></div>
+        </div>
+        <div class="skill-item">
+          <div class="skill-info"><span>Responsive Design</span><span>90%</span></div>
+          <div class="progress-track"><div class="progress-fill" style="width: 90%;"></div></div>
+        </div>
+        <div class="skill-item">
+          <div class="skill-info"><span>DOM Manipulation</span><span>80%</span></div>
+          <div class="progress-track"><div class="progress-fill" style="width: 80%;"></div></div>
+        </div>
+        <div class="skill-item">
+          <div class="skill-info"><span>API Integration</span><span>85%</span></div>
+          <div class="progress-track"><div class="progress-fill" style="width: 85%;"></div></div>
+        </div>
+        <div class="skill-item">
+          <div class="skill-info"><span>Async JS (AJAX, Fetch)</span><span>90%</span></div>
+          <div class="progress-track"><div class="progress-fill" style="width: 90%;"></div></div>
+        </div>
+        <div class="skill-item">
+          <div class="skill-info"><span>Cross-Browser Compat.</span><span>85%</span></div>
+          <div class="progress-track"><div class="progress-fill" style="width: 85%;"></div></div>
+        </div>
+        <div class="skill-item">
+          <div class="skill-info"><span>Performance Optimization</span><span>80%</span></div>
+          <div class="progress-track"><div class="progress-fill" style="width: 80%;"></div></div>
+        </div>
+        <div class="skill-item">
+          <div class="skill-info"><span>Clean Code & Practices</span><span>90%</span></div>
+          <div class="progress-track"><div class="progress-fill" style="width: 90%;"></div></div>
+        </div>
+        <div class="skill-item">
+          <div class="skill-info"><span>Git & Version Control</span><span>85%</span></div>
+          <div class="progress-track"><div class="progress-fill" style="width: 85%;"></div></div>
+        </div>
+      </div>
+
+      <div style="margin-bottom: 3rem;">
+        <h3 class="section-title">أدوات التطوير</h3>
+        <ul class="tool-list">
+          <li>VS Code</li>
+          <li>Git & GitHub</li>
+          <li>npm/yarn</li>
+          <li>Webpack</li>
+          <li>Vite</li>
+          <li>ESLint</li>
+          <li>Prettier</li>
+          <li>Sass (SCSS)</li>
+          <li>Bootstrap 5</li>
+          <li>Tailwind CSS</li>
+        </ul>
+      </div>
+
+      <div style="margin-bottom: 3rem;">
+        <h3 class="section-title">اللغات</h3>
+        <div class="skill-item">
+          <div class="skill-info" style="font-family: var(--font-ar); font-size:0.9rem;"><span>العربية</span><span class="eng-text">100%</span></div>
+          <div class="progress-track"><div class="progress-fill" style="width: 100%;"></div></div>
+        </div>
+        <div class="skill-item">
+          <div class="skill-info" style="font-family: var(--font-ar); font-size:0.9rem;"><span class="eng-text">English</span><span class="eng-text">80%</span></div>
+          <div class="progress-track"><div class="progress-fill" style="width: 80%;"></div></div>
+        </div>
+      </div>
+
+      <div>
+        <h3 class="section-title">معلومات إضافية</h3>
+        <ul class="check-list">
+          <li>ملتزم بمعايير كتابة كود نظيف وقابل للتطوير.</li>
+          <li>أهتم بتحسين الأداء وتجربة المستخدم.</li>
+          <li>أعمل بروح الفريق وأتحمل ضغط العمل.</li>
+          <li>أبحث دائماً عن التعلم وتطوير المهارات.</li>
+        </ul>
+      </div>
+
+    </aside>
+
+    <!-- Right Main Content -->
+    <section class="main-content">
+      <div class="watermark">&lt;/&gt;</div>
+
+      <div class="exp-block">
+        <div class="main-header">
+          <svg class="folder-icon" viewBox="0 0 24 24"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"></path></svg>
+          <h2 class="main-title">الخبرة العملية</h2>
+        </div>
+        
+        <div>
+          <div>
+            <span class="exp-role">Front-End Developer</span>
+            <span class="exp-date">| الآن - 4 سنوات</span>
+          </div>
+          <ul class="exp-list">
+            <li>تصميم وتطوير واجهات المستخدم لمواقع وتطبيقات ويب احترافية بأسلوب عصري.</li>
+            <li>تحويل التصاميم المعقدة (UI/UX) إلى صفحات ويب متجاوبة وسريعة بكسل بكسل.</li>
+            <li>كتابة كود نظيف ومُنظم وقابل للصيانة باستخدام أحدث تقنيات الويب.</li>
+            <li>تحسين أداء المواقع وسرعة التحميل للحصول على أفضل تجربة مستخدم (SEO).</li>
+            <li>التعاون المستمر مع فرق التصميم والبرمجة الخلفية لتحقيق أهداف المشاريع.</li>
+            <li>ضمان التوافق التام للمواقع مع جميع المتصفحات والأجهزة المختلفة.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="exp-block">
+        <div class="main-header">
+          <svg class="folder-icon" viewBox="0 0 24 24"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"></path></svg>
+          <h2 class="main-title">أبرز المشاريع</h2>
+        </div>
+
+        <div class="proj-grid">
+          <div class="proj-card">
+            <h3 class="proj-title">نظام كاشير (POS)</h3>
+            <ul class="proj-bullets">
+              <li>إدارة متكاملة لعمليات البيع والشراء.</li>
+              <li>تتبع دقيق للمخزون والتنبيهات.</li>
+              <li>توليد تقارير أرباح وإحصائيات مفصلة.</li>
+            </ul>
+          </div>
+          
+          <div class="proj-card">
+            <h3 class="proj-title">نظام تعليمي متكامل</h3>
+            <ul class="proj-bullets">
+              <li>إدارة ملفات الطلاب والدرجات.</li>
+              <li>تتبع حضور وغياب تفاعلي.</li>
+              <li>بوابات دفع إلكترونية آمنة.</li>
+            </ul>
+          </div>
+          
+          <div class="proj-card">
+            <h3 class="proj-title">موقع مطعم للطلبات أونلاين</h3>
+            <ul class="proj-bullets">
+              <li>قائمة طعام تفاعلية وجذابة.</li>
+              <li>سلة مشتريات سلسة وسريعة.</li>
+              <li>نظام تتبع مباشر لحالة الطلبات.</li>
+            </ul>
+          </div>
+          
+          <div class="proj-card">
+            <h3 class="proj-title">ألعاب تفاعلية للمدرسين</h3>
+            <ul class="proj-bullets">
+              <li>نظام أسئلة وأجوبة مقيد بوقت.</li>
+              <li>تحديث مباشر لنقاط اللاعبين.</li>
+              <li>لوحات صدارة (Leaderboards) حية.</li>
+            </ul>
+          </div>
+
+          <div class="proj-card">
+            <h3 class="proj-title">مواقع بورتفوليو احترافية</h3>
+            <ul class="proj-bullets">
+              <li>تصميمات عصرية تعكس الهوية.</li>
+              <li>تجاوب كامل مع مختلف الشاشات.</li>
+              <li>لوحات تحكم لإدارة المحتوى.</li>
+            </ul>
+          </div>
+
+          <div class="proj-card">
+            <h3 class="proj-title">مواقع شركات وخدمات</h3>
+            <ul class="proj-bullets">
+              <li>بنية محسنة لمحركات البحث (SEO).</li>
+              <li>أداء عالي وسرعة في تحميل الصفحات.</li>
+              <li>واجهات جذابة تزيد من تفاعل العملاء.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="exp-block">
+        <div class="main-header">
+          <svg class="folder-icon" viewBox="0 0 24 24"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"></path></svg>
+          <h2 class="main-title">نقاط القوة</h2>
+        </div>
+        
+        <div class="strength-grid">
+          <div class="strength-box">
+            <div class="strength-icon">⏱️</div>
+            <div class="strength-text">إدارة الوقت</div>
+          </div>
+          <div class="strength-box">
+            <div class="strength-icon">💻</div>
+            <div class="strength-text">كتابة كود نظيف</div>
+          </div>
+          <div class="strength-box">
+            <div class="strength-icon">🧩</div>
+            <div class="strength-text">حل المشكلات</div>
+          </div>
+          <div class="strength-box">
+            <div class="strength-icon">📅</div>
+            <div class="strength-text">الالتزام بالمواعيد</div>
+          </div>
+          <div class="strength-box">
+            <div class="strength-icon">🔍</div>
+            <div class="strength-text">الانتباه للتفاصيل</div>
+          </div>
+          <div class="strength-box">
+            <div class="strength-icon">📈</div>
+            <div class="strength-text">التعلم المستمر</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="quote-box">
+        <div class="quote-mark">"</div>
+        <p class="quote-text">النجاح ليس مجرد كتابة كود، بل بناء تجربة تصنع فرقاً.</p>
+      </div>
+
+    </section>
+  </main>
+
+  <footer>
+    <a href="index.html" class="logo">MK<span>.</span></a>
+    <p class="footer-copy">© 2026 Mostafa Khaled. All rights reserved.</p>
+  </footer>
+
+  <script>
+    // Cursor
+    const dot = document.querySelector('.cursor-dot');
+    const ring = document.querySelector('.cursor-ring');
+    document.addEventListener('mousemove', (e) => {
+      if(dot && ring) {
+        dot.style.transform = `translate(${e.clientX}px, ${e.clientY}px)`;
+        ring.style.transform = `translate(${e.clientX}px, ${e.clientY}px)`;
+      }
+    });
+
+    // Mobile Menu
+    const hamburger = document.querySelector('.hamburger');
+    const navLinks = document.querySelector('.nav-links');
+    hamburger.addEventListener('click', () => {
+      navLinks.classList.toggle('active');
+    });
+  </script>
+
+  <!-- Added Protection Layer -->
+  <script>
+    (function() {
+      "use strict";
+
+      const accessDenied = () => alert("Access denied: Inspection tools are restricted.");
+
+      // 1. Disable Right-click
+      document.addEventListener('contextmenu', (e) => {
+        e.preventDefault();
+        return false;
+      });
+
+      // 2. Disable F12, Ctrl+Shift+I/J, Ctrl+U, Ctrl+S
+      document.addEventListener('keydown', (e) => {
+        // F12
+        if (e.keyCode === 123) {
+          e.preventDefault();
+          accessDenied();
+          return false;
+        }
+        // Ctrl+Shift+I (DevTools), Ctrl+Shift+J (Console), Ctrl+U (Source), Ctrl+S (Save)
+        if (e.ctrlKey && (e.shiftKey && (e.keyCode === 73 || e.keyCode === 74) || e.keyCode === 85 || e.keyCode === 83)) {
+          e.preventDefault();
+          accessDenied();
+          return false;
+        }
+      });
+
+      // 3. Continuous Console Clearing
+      setInterval(() => {
+        console.clear();
+      }, 500);
+
+      // 4. DevTools Detection & Redirection
+      const detectDevTools = () => {
+        const threshold = 160;
+        const isDocked = window.outerWidth - window.innerWidth > threshold || 
+                         window.outerHeight - window.innerHeight > threshold;
+        
+        if (isDocked) {
+          document.body.innerHTML = "<div style='color:white;text-align:center;padding-top:20%;font-family:sans-serif;'><h1>Unauthorized Inspection</h1><p>Please close DevTools to view this content.</p></div>";
+          window.location.reload();
+        }
+      };
+
+      window.addEventListener('resize', detectDevTools);
+
+      // 5. Anti-Debugging Loop (Pauses script if DevTools opens)
+      setInterval(() => {
+        (function() {
+          (function a() {
+            try {
+              (function b(i) {
+                if (("" + i / i).length !== 1 || i % 20 === 0) {
+                  (function() {}).constructor("debugger")();
+                } else {
+                  debugger;
+                }
+                b(++i);
+              })(0);
+            } catch (e) {}
+          })();
+        })();
+      }, 1000);
+
+      // 6. Freeze sensitive global objects
+      Object.freeze(window.location);
+    })();
+  </script>
+</body>
+</html>
